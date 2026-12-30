@@ -2,9 +2,6 @@
 const suivi=(n,p={})=>window.gtag&&gtag('event',n,p),WA=t=>'https://wa.me/2250747668373?text='+encodeURIComponent(t),range={set(k,v){try{sessionStorage.setItem(k,v)}catch{}},get(k){try{return sessionStorage.getItem(k)}catch{return null}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 // menu
 const bur=$('#bur'),menu=$('#menu');if(bur){const o=v=>{menu.classList.toggle('on',v);bur.setAttribute('aria-expanded',v)};bur.onclick=()=>o(!menu.classList.contains('on'));menu.onclick=()=>o(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){o(false);bur.focus()}})}
-// scène d'accueil : léger relief qui suit la souris ; la vidéo ne charge qu'après la page
-const sc=$('#scene');if(sc){const ps=$$('.pr',sc);if(!calme&&matchMedia('(hover:hover)').matches)sc.parentElement.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;ps.forEach(p=>p.style.transform=`translate3d(${x*p.dataset.z}px,${y*p.dataset.z}px,0)`)},{passive:true});
-const v=$('video',sc);if(v&&!calme&&!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(()=>{v.src=v.dataset.src;new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v)},1200))}
 // showreel
 const sr=$('#sr');if(sr){const b=$('#srb'),go=t=>{b.hidden=true;sr.controls=true;if(!sr.src){sr.src=sr.dataset.src;suivi('showreel_lecture')}const f=()=>{if(t!=null)sr.currentTime=t;sr.play().catch(()=>{})};sr.readyState?f():(sr.addEventListener('loadedmetadata',f,{once:true}),sr.load())};b.onclick=()=>go();$$('[data-t0]').forEach(x=>x.onclick=()=>go(+x.dataset.t0))}
 // filtres
